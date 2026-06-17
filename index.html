@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raywisp — Terminal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen">
+    <div id="boot-output"></div>
+    <span class="cursor-blink">_</span>
+  </div>
+
+  <!-- MAIN TERMINAL -->
+  <div id="terminal-wrapper" class="hidden">
+    <div id="terminal-header">
+      <div class="terminal-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <span class="terminal-title">raywisp@portfolio:~$</span>
+    </div>
+
+    <div id="terminal-body">
+      <div id="terminal-output"></div>
+      <div id="input-line">
+        <span class="prompt">raywisp@portfolio:~$</span>
+        <input
+          type="text"
+          id="terminal-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder=""
+          aria-label="Terminal input"
+        />
+        <span class="cursor-blink input-cursor">_</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIXEL ART MODAL -->
+  <div id="pixel-modal" class="hidden">
+    <div id="pixel-panel">
+      <div id="pixel-header">
+        <span class="pixel-title">[ PIXEL EDITOR v1.0 ]</span>
+        <button id="pixel-close" aria-label="Close pixel editor">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="1" y1="1" x2="11" y2="11" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="11" y1="1" x2="1" y2="11" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="pixel-content">
+        <!-- Toolbar -->
+        <div id="pixel-toolbar">
+          <div class="tool-group">
+            <button class="tool-btn active" data-tool="pencil" title="Pencil">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 2L14 5L5 14H2V11L11 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <line x1="9" y1="4" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </button>
+            <button class="tool-btn" data-tool="eraser" title="Eraser">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="8" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M5 8L9 2H13L9 8H5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="tool-btn" data-tool="fill" title="Fill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 10L8 3L13 10H3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="12" cy="13" r="2" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="13" y1="10" x2="13" y2="11" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </button>
+            <button class="tool-btn" data-tool="eyedropper" title="Color Picker">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2L14 6L6 14L2 14L2 10L10 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="3.5" cy="12.5" r="1" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button class="tool-btn" id="btn-undo" title="Undo">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6H10C12.2 6 14 7.8 14 10C14 12.2 12.2 14 10 14H6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <polyline points="4,3 1,6 4,9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </button>
+            <button class="tool-btn" id="btn-redo" title="Redo">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 6H6C3.8 6 2 7.8 2 10C2 12.2 3.8 14 6 14H10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <polyline points="12,3 15,6 12,9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </button>
+            <button class="tool-btn" id="btn-clear" title="Clear Canvas">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="1" y1="4" x2="15" y2="4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="6" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="6" y1="7" x2="6" y2="11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="10" y1="7" x2="10" y2="11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="tool-btn" id="btn-export" title="Export PNG">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 2V10M8 10L5 7M8 10L11 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12V14H14V12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="tool-group grid-toggle-group">
+            <span class="tool-label">GRID:</span>
+            <button class="grid-btn active" data-size="16">16x16</button>
+            <button class="grid-btn" data-size="32">32x32</button>
+          </div>
+        </div>
+
+        <!-- Canvas + Palette -->
+        <div id="pixel-workspace">
+          <canvas id="pixel-canvas"></canvas>
+          <div id="pixel-sidebar">
+            <div class="sidebar-label">COLOR</div>
+            <div id="active-color-display"></div>
+            <div class="sidebar-label">PALETTE</div>
+            <div id="color-palette"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
